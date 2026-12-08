@@ -28,6 +28,11 @@ jobs:
       - name: Extract project
         run: unzip -q Girigo-cloud-build-1.zip
 
+              - name: Fix Compose imports
+        run: |
+          sed -i '1a import androidx.compose.runtime.saveable.rememberSaveable' Girigo/app/src/main/java/com/girigo/app/ui/screens/AuthScreen.kt
+          sed -i '1a import androidx.compose.runtime.saveable.rememberSaveable' Girigo/app/src/main/java/com/girigo/app/ui/screens/WishScreen.kt
+          
       - name: Build APK
         run: cd Girigo && gradle assembleDebug
 
